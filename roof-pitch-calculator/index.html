@@ -10,6 +10,6 @@
 <footer><div class="wrap">© <span id="year"></span> Roofing Calculator Tools · Practical calculations for roofing projects.</div></footer>
 <script>
 const $=id=>document.getElementById(id);
-function calculate(){const rise=Number($('rise').value),run=Number($('run').value);$('error').textContent='';if(!Number.isFinite(rise)||!Number.isFinite(run)||rise<=0||run<=0){$('error').textContent='Enter a rise and run greater than zero.';return;}const ratio=rise/run*12,angle=Math.atan(rise/run)*180/Math.PI,pct=rise/run*100;const rounded=Math.round(ratio*100)/100;$('pitch').textContent=String(rounded).replace(/\.0+$|0+$/,'').replace(/\.$/,'')+':12';$('angle').textContent=angle.toFixed(2)+'°';$('percent').textContent=pct.toFixed(1).replace(/\.0$/,'')+'%';}
+function calculate(){const rise=Number($('rise').value),run=Number($('run').value);$('error').textContent='';if(!Number.isFinite(rise)||!Number.isFinite(run)||rise<=0||run<=0){$('error').textContent='Enter a rise and run greater than zero.';return;}const ratio=rise/run*12,angle=Math.atan(rise/run)*180/Math.PI,pct=rise/run*100;const rounded=Math.round(ratio*100)/100;$('pitch').textContent=Number(rounded.toFixed(2)).toString()+':12';$('angle').textContent=angle.toFixed(2)+'°';$('percent').textContent=pct.toFixed(1).replace(/\.0$/,'')+'%';}
 $('calculate').addEventListener('click',calculate);['rise','run'].forEach(id=>$(id).addEventListener('input',calculate));$('year').textContent=new Date().getFullYear();calculate();
 </script></body></html>
